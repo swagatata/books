@@ -562,4 +562,30 @@ export function listLedgerForUser(userId: string): CreditLedgerEntry[] {
   return rows.map(toLedgerEntry);
 }
 
+// ---------------------------------------------------------------------------
+// Metadata cache (Open Library lookups, keyed by normalized title+author)
+// ---------------------------------------------------------------------------
+
+export interface CachedMetadata {
+  isbn: string | null;
+  coverUrl: string | null;
+  year: number | null;
+}
+
+export function getCachedMetadata(queryKey: string): CachedMetadata | null {
+  const row = getDb().prepare("SELECT payload FROM metadata_cache WHERE query_key = ?").get(queryKey) as
+    | { payload: string }
+    | undefined;
+  return row ? (JSON.parse(row.payload) as CachedMetadata) : null;
+}
+
+export function setCachedMetadata(queryKey: string, metadata: CachedMetadata) {
+  getDb()
+    .prepare(
+      `INSERT INTO metadata_cache (query_key, payload, fetched_at) VALUES (?, ?, ?)
+       ON CONFLICT(query_key) DO UPDATE SET payload = excluded.payload, fetched_at = excluded.fetched_at`,
+    )
+    .run(queryKey, JSON.stringify(metadata), nowIso());
+}
+
 export { withTransaction };

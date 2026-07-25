@@ -13,6 +13,7 @@ export function BookGrid({ books, onSelect }: { books: Book[]; onSelect: (book: 
           title={book.title}
           author={book.author}
           hue={book.coverHue}
+          coverUrl={book.coverUrl}
           status={book.status}
           onClick={() => onSelect(book)}
         />

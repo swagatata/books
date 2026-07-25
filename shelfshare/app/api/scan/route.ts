@@ -5,6 +5,7 @@ import sharp from "sharp";
 import { getCurrentUser } from "@/lib/auth";
 import { ensureDataDirs, newId } from "@/lib/db";
 import { createBook, createScan, getLibraryByUserId, updateScanStatus } from "@/lib/db/queries";
+import { lookupBookMetadata } from "@/lib/metadata";
 import { currentProviderName, recognizeBooks } from "@/lib/vision";
 
 export const runtime = "nodejs";
@@ -60,17 +61,25 @@ export async function POST(request: Request) {
   try {
     const detected = await recognizeBooks(normalized, "image/jpeg");
     updateScanStatus(scan.id, "recognized", JSON.stringify(detected));
-    for (const book of detected) {
+    // Best-effort ISBN/cover enrichment, looked up in parallel — a slow or
+    // failed Open Library lookup for one book never blocks the others or
+    // fails the scan (see lib/metadata.ts).
+    const enrichment = await Promise.all(detected.map((book) => lookupBookMetadata(book.title, book.author)));
+    detected.forEach((book, i) => {
+      const metadata = enrichment[i]!;
       createBook(null, {
         libraryId: library.id,
         scanId: scan.id,
         title: book.title,
         author: book.author,
+        isbn: metadata.isbn,
+        year: metadata.year,
+        coverUrl: metadata.coverUrl,
         confidence: book.confidence,
         coverHue: book.coverHue,
         spineOrder: book.spineOrder,
       });
-    }
+    });
     return NextResponse.json({ scanId: scan.id, bookCount: detected.length });
   } catch (err) {
     console.error("recognizeBooks failed", err);

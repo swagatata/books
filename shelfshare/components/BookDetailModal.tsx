@@ -19,6 +19,7 @@ export function BookDetailModal({
   title,
   author,
   hue,
+  coverUrl,
   status,
   onClose,
   footer,
@@ -27,6 +28,7 @@ export function BookDetailModal({
   title: string;
   author?: string | null;
   hue: number;
+  coverUrl?: string | null;
   status?: "private" | "lendable" | "lent_out";
   onClose: () => void;
   footer?: React.ReactNode;
@@ -48,7 +50,7 @@ export function BookDetailModal({
       >
         <div className="flex items-start gap-4">
           <div className="w-20 shrink-0">
-            <BookCard title={title} hue={hue} status={status} />
+            <BookCard title={title} hue={hue} coverUrl={coverUrl} status={status} />
           </div>
           <div className="min-w-0 flex-1 pt-1">
             <h2 className="font-serif text-lg leading-snug text-shelf-800 dark:text-shelf-100">{title}</h2>

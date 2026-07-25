@@ -91,6 +91,7 @@ export function PublicLibraryView({
           title={selected.title}
           author={selected.author}
           hue={selected.coverHue}
+          coverUrl={selected.coverUrl}
           status={selected.status}
           onClose={() => setSelectedId(null)}
           footer={
