@@ -47,6 +47,7 @@ export function AppShell({
         </nav>
 
         <div className="flex items-center gap-2">
+          <span className="hidden text-sm text-ink-400 md:inline">Hi, {userName.split(" ")[0]}</span>
           <Link
             href="/credits"
             className="flex items-center gap-1 rounded-full bg-shelf-200 px-3 py-1.5 text-sm font-semibold text-shelf-800 dark:bg-ink-700 dark:text-shelf-50"

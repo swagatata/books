@@ -63,7 +63,7 @@ export function AuthForms({ next }: { next?: string }) {
           />
           {state.error && <p className="text-sm text-red-600 dark:text-red-400">{state.error}</p>}
           <SubmitButton pending={signUpPending} label="Create account" pendingLabel="Creating account…" />
-          <p className="text-center text-xs text-ink-400">You'll start with 3 free credits.</p>
+          <p className="text-center text-xs text-ink-400">You&rsquo;ll start with 3 free credits.</p>
         </form>
       )}
     </div>

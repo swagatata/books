@@ -11,7 +11,6 @@ import path from "node:path";
 const DB_PATH = process.env.SHELFSHARE_DB_PATH ?? path.join(process.cwd(), "data", "shelfshare.db");
 
 declare global {
-  // eslint-disable-next-line no-var
   var __shelfshareDb: DatabaseSync | undefined;
 }
 
