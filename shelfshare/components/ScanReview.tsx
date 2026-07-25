@@ -67,7 +67,14 @@ export function ScanReview({ scanId, books }: { scanId: string; books: Book[] })
         setSubmitting(false);
         return;
       }
+      // Committing can award listing-bonus credits (lib/credits.ts), but this
+      // route through /api/scan/[id]/commit is a plain fetch, not a Server
+      // Action — Next only auto-revalidates the shared (app) layout (where
+      // the header credit pill lives) after Server Actions. A bare push()
+      // to a sibling route under that same layout leaves it stale, so
+      // force a refresh alongside the navigation.
       router.push("/library");
+      router.refresh();
     } catch {
       setError("Couldn't save your library. Check your connection and try again.");
       setSubmitting(false);

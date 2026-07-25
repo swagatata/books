@@ -14,6 +14,10 @@ P.S. - open an issue if you find updated versions of any of these books.
 
 [Read this](https://github.com/camoverride/lit/wiki/Read-This-to-Know-What-Books-to-Read!) for more details about how to get started
 
+## Shelfshare
+
+This repo also contains [`shelfshare/`](./shelfshare), a small app for the *physical* version of a collection like this one: photograph your shelves, get a virtual library, share a link with friends and neighbors, and lend books through a simple credit system. See [`shelfshare/README.md`](./shelfshare/README.md) for setup.
+
 
 ## artificial intelligence
 

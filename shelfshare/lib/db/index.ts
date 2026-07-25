@@ -8,13 +8,21 @@ import path from "node:path";
 // (e.g. better-sqlite3's GitHub-release downloads) aren't reachable.
 // It's still flagged experimental upstream; the warning is expected.
 
-const DB_PATH = process.env.SHELFSHARE_DB_PATH ?? path.join(process.cwd(), "data", "shelfshare.db");
-
 declare global {
   var __shelfshareDb: DatabaseSync | undefined;
 }
 
+/** Read lazily (not as a module-level const) so tests can set
+ * SHELFSHARE_DB_PATH before the first `getDb()` call and get real
+ * per-file isolation — ESM import hoisting means a module-level const
+ * here would capture the env var before a test file's own top-level
+ * `process.env.SHELFSHARE_DB_PATH = ...` assignment ever ran. */
+function resolveDbPath(): string {
+  return process.env.SHELFSHARE_DB_PATH ?? path.join(process.cwd(), "data", "shelfshare.db");
+}
+
 function openDatabase(): DatabaseSync {
+  const DB_PATH = resolveDbPath();
   mkdirSync(path.dirname(DB_PATH), { recursive: true });
   const db = new DatabaseSync(DB_PATH);
   db.exec("PRAGMA journal_mode = WAL;");
