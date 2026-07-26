@@ -1,0 +1,48 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-serif: "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+
+  /* A warm "reading room" palette: bookshelf wood, brass, ink. */
+  --color-shelf-50: #fbf7f0;
+  --color-shelf-100: #f3e9d8;
+  --color-shelf-200: #e4cfa8;
+  --color-shelf-300: #cfa96b;
+  --color-shelf-400: #b9863f;
+  --color-shelf-500: #9c6a2e;
+  --color-shelf-600: #7d5324;
+  --color-shelf-700: #603f1c;
+  --color-shelf-800: #452c14;
+  --color-shelf-900: #2c1c0c;
+
+  --color-ink-50: #f5f6f7;
+  --color-ink-100: #e6e8eb;
+  --color-ink-400: #6b7280;
+  --color-ink-600: #3f4550;
+  --color-ink-800: #23262d;
+  --color-ink-900: #14161a;
+}
+
+:root {
+  color-scheme: light dark;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+/* Tap targets throughout the app should be comfortably thumb-sized. */
+button,
+a[role="button"],
+input,
+select,
+textarea {
+  touch-action: manipulation;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+  }
+}
