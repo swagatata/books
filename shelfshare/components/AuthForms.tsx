@@ -50,7 +50,6 @@ export function AuthForms({ next }: { next?: string }) {
       ) : (
         <form action={signUpFormAction} className="flex flex-col gap-3">
           <input type="hidden" name="next" value={next ?? ""} />
-          <Field label="Your name" name="name" type="text" autoComplete="name" required />
           <Field label="Email" name="email" type="email" autoComplete="email" required />
           <Field
             label="Password"
@@ -60,6 +59,13 @@ export function AuthForms({ next }: { next?: string }) {
             required
             minLength={8}
             hint="At least 8 characters."
+          />
+          <Field
+            label="Display name"
+            name="name"
+            type="text"
+            autoComplete="name"
+            placeholder="Optional — we'll use your email name"
           />
           {state.error && <p className="text-sm text-red-600 dark:text-red-400">{state.error}</p>}
           <SubmitButton pending={signUpPending} label="Create account" pendingLabel="Creating account…" />
@@ -78,6 +84,7 @@ function Field({
   required,
   minLength,
   hint,
+  placeholder,
 }: {
   label: string;
   name: string;
@@ -86,6 +93,7 @@ function Field({
   required?: boolean;
   minLength?: number;
   hint?: string;
+  placeholder?: string;
 }) {
   return (
     <label className="flex flex-col gap-1">
@@ -96,7 +104,8 @@ function Field({
         autoComplete={autoComplete}
         required={required}
         minLength={minLength}
-        className="min-h-11 rounded-lg border border-shelf-200 bg-white px-3.5 py-2.5 text-base text-ink-900 outline-none focus:border-shelf-400 focus:ring-2 focus:ring-shelf-300 dark:border-ink-600 dark:bg-ink-800 dark:text-shelf-50"
+        placeholder={placeholder}
+        className="min-h-11 rounded-lg border border-shelf-200 bg-white px-3.5 py-2.5 text-base text-ink-900 outline-none placeholder:text-ink-300 focus:border-shelf-400 focus:ring-2 focus:ring-shelf-300 dark:border-ink-600 dark:bg-ink-800 dark:text-shelf-50 dark:placeholder:text-ink-500"
       />
       {hint && <span className="text-xs text-ink-400">{hint}</span>}
     </label>

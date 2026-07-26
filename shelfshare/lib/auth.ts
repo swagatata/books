@@ -39,12 +39,19 @@ export class AuthError extends Error {}
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
+function deriveNameFromEmail(email: string): string {
+  const local = email.split("@")[0] ?? "User";
+  return local
+    .replace(/[._-]+/g, " ")
+    .replace(/\b\w/g, (c) => c.toUpperCase())
+    .trim() || "User";
+}
+
 /** Creates a user, their default library, and grants the signup credit bonus. */
-export async function signUp(input: { email: string; name: string; password: string }): Promise<User> {
+export async function signUp(input: { email: string; name?: string; password: string }): Promise<User> {
   const email = input.email.trim().toLowerCase();
-  const name = input.name.trim();
+  const name = (input.name ?? "").trim() || deriveNameFromEmail(email);
   if (!EMAIL_RE.test(email)) throw new AuthError("Enter a valid email address.");
-  if (name.length < 1) throw new AuthError("Enter your name.");
   if (input.password.length < 8) throw new AuthError("Password must be at least 8 characters.");
   if (getUserByEmail(email)) throw new AuthError("An account with that email already exists.");
 

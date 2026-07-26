@@ -588,4 +588,47 @@ export function setCachedMetadata(queryKey: string, metadata: CachedMetadata) {
     .run(queryKey, JSON.stringify(metadata), nowIso());
 }
 
+// ---------------------------------------------------------------------------
+// Browse — all lendable books across all users (public discovery)
+// ---------------------------------------------------------------------------
+
+export interface BrowsableBook {
+  id: string;
+  title: string;
+  author: string | null;
+  coverUrl: string | null;
+  coverHue: number;
+  status: BookStatus;
+  ownerName: string;
+  ownerPostcode: string | null;
+  libraryShareToken: string;
+}
+
+export function listAllLendableBooks(excludeUserId?: string): BrowsableBook[] {
+  const db = getDb();
+  const rows = db
+    .prepare(
+      `SELECT b.id, b.title, b.author, b.cover_url, b.cover_hue, b.status,
+              u.name AS owner_name, l.share_token AS library_share_token
+       FROM books b
+       JOIN libraries l ON l.id = b.library_id AND l.is_public = 1
+       JOIN users u ON u.id = l.user_id
+       WHERE b.status IN ('lendable', 'lent_out')
+         ${excludeUserId ? "AND l.user_id != ?" : ""}
+       ORDER BY b.title ASC`,
+    )
+    .all(...(excludeUserId ? [excludeUserId] : [])) as Row[];
+  return rows.map((r) => ({
+    id: r.id as string,
+    title: r.title as string,
+    author: (r.author as string | null) ?? null,
+    coverUrl: (r.cover_url as string | null) ?? null,
+    coverHue: r.cover_hue as number,
+    status: r.status as BookStatus,
+    ownerName: r.owner_name as string,
+    ownerPostcode: null,
+    libraryShareToken: r.library_share_token as string,
+  }));
+}
+
 export { withTransaction };

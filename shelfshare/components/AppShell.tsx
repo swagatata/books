@@ -6,6 +6,7 @@ import { logOutAction } from "@/lib/actions/auth";
 
 const NAV_ITEMS = [
   { href: "/library", label: "Library", icon: "📚" },
+  { href: "/browse", label: "Browse", icon: "🔍" },
   { href: "/scan", label: "Scan", icon: "📷" },
   { href: "/requests", label: "Requests", icon: "💬" },
   { href: "/credits", label: "Credits", icon: "🪙" },

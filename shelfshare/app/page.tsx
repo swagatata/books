@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { redirect } from "next/navigation";
 import { getCurrentUser } from "@/lib/auth";
 import { AuthForms } from "@/components/AuthForms";
@@ -26,6 +27,12 @@ export default async function LandingPage({
         </p>
       </div>
       <AuthForms next={next} />
+      <Link
+        href="/browse"
+        className="text-sm text-shelf-600 underline underline-offset-2 dark:text-shelf-300"
+      >
+        Browse books without signing up
+      </Link>
     </main>
   );
 }
